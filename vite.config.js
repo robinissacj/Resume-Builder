@@ -2,11 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-   base: '/Resume-Builder/',
-   plugins: [
-    react(),
-    tailwindcss()
-  ],
-})
+export default defineConfig(({ mode }) => ({
+  base: mode === 'production' ? '/Resume-Builder/' : '/',
+  plugins: [react(), tailwindcss()],
+}))
